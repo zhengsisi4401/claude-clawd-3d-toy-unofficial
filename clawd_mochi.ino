@@ -12,7 +12,7 @@
  *     VCC → 3V3
  *     GND → GND
  *
- *   WiFi: "ClaWD-Mochi"  pw: clawd1234  → http://192.168.4.1
+ *   WiFi: "Coke"  pw: Coke0521  → http://192.168.4.1
  * ╚══════════════════════════════════════════════════════════════╝
  */
 
@@ -32,8 +32,8 @@
 Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
 
 // ── WiFi ──────────────────────────────────────────────────────
-const char* AP_SSID = "ClaWD-Mochi";
-const char* AP_PASS = "clawd1234";
+const char* AP_SSID = "Coke";
+const char* AP_PASS = "Coke0521";
 WebServer server(80);
 
 // ── Display ───────────────────────────────────────────────────
@@ -606,7 +606,7 @@ canvas{width:100%;border-radius:8px;border:1.5px solid #38343a;
 <div class="ctrl">
   <div class="ci" style="flex:1;display:flex;flex-direction:column;gap:4px;align-items:stretch">
     <span class="cl" style="font-size:10px;color:#8a8278;letter-spacing:1px;font-weight:bold;text-align:center">BACKGROUND</span>
-    <input type="color" class="cs" id="bgCol" value="#aa4818" oninput="onBgChange(this.value)">
+    <input type="color" class="cs" id="bgCol" value="#da1100" oninput="onBgChange(this.value)">
   </div>
   <div class="ci" style="flex:1;display:flex;flex-direction:column;gap:4px;align-items:stretch">
     <span class="cl" style="font-size:10px;color:#8a8278;letter-spacing:1px;font-weight:bold;text-align:center">PEN COLOR</span>
@@ -630,7 +630,7 @@ canvas{width:100%;border-radius:8px;border:1.5px solid #38343a;
 <div class="cwrap" id="cwrap">
   <div class="dacts">
     <button class="db hi" onclick="clearAll()">&#11035; clear</button>
-    <button class="db" style="border-color:#28b878;color:#28b878" onclick="toggleCanvas()">&#10003; done</button>
+    <button class="db" style="border-color:#28b878;color:#28b878" onclick="toggleCanvas()">&#10003; keep on screen</button>
   </div>
   <canvas id="cvs" width="240" height="240"></canvas>
 </div>
@@ -746,24 +746,30 @@ async function toggleBL() {
 
 // ── Canvas toggle ───────────────────────────────────────────────
 async function toggleCanvas() {
-  canvasOpen = !canvasOpen;
+  const nextOpen = !canvasOpen;
+  let state;
+  try {
+    const response = await fetch('/canvas?on=' + (nextOpen ? 1 : 0), {cache: 'no-store'});
+    if (!response.ok) throw new Error('canvas unavailable');
+    state = await response.json();
+  } catch(e) { toast('no connection', false); return; }
+  canvasOpen = nextOpen;
   document.getElementById('cwrap').classList.toggle('open', canvasOpen);
   const b = document.getElementById('cvBtn');
   if (b) { b.classList.toggle('on', canvasOpen); b.textContent = canvasOpen ? '\u2b1b canvas on' : '\u2b1b canvas'; }
   // highlight the canvas vbtn (data-v=3) in the grid
   document.querySelectorAll('.vbtn').forEach(btn =>
     btn.classList.toggle('active', canvasOpen && parseInt(btn.dataset.v) === 3));
-  await req('/canvas?on=' + (canvasOpen ? 1 : 0));
   if (canvasOpen) {
-    const bg = document.getElementById('bgCol').value;
-    redrawCanvas(bg);
-    await req('/draw/clear?bg=' + encodeURIComponent(bg));
+    // Reopening the editor preserves both the display and the existing preview.
+    document.getElementById('bgCol').value = state.bg;
+    if (state.cleared) redrawCanvas(state.bg);
     // lock all other buttons
     document.querySelectorAll('.vbtn,.lbtn').forEach(b => b.disabled = true);
     toast('canvas active');
   } else {
     setBusy(false);   // re-evaluate locks
-    toast('canvas off');
+    toast('kept on screen');
   }
 }
 
@@ -855,11 +861,13 @@ async function clearAll() {
   toast('cleared');
 }
 
-// Init: sync speed and backlight from ESP32, reset bg to default
+// Init: read the actual device background, speed and backlight.
 (async () => {
   try {
     const r = await fetch('/state');
     const j = await r.json();
+    document.getElementById('bgCol').value = j.bg;
+    redrawCanvas(j.bg);
     // Sync speed
     const spd = j.speed || 1;
     document.getElementById('spd').value = spd;
@@ -872,9 +880,6 @@ async function clearAll() {
       b.classList.remove('on'); b.classList.add('dim');
     }
   } catch(e) {}
-  // Always reset bg picker to default orange on page load
-  document.getElementById('bgCol').value = '#aa4818';
-  redrawCanvas('#aa4818');
 })();
 </script>
 </body>
@@ -945,13 +950,25 @@ void routeRedraw() {
 
 void routeCanvas() {
   const bool on = server.hasArg("on") && server.arg("on") == "1";
-  if (on) { currentView = VIEW_DRAW; tft.fillScreen(drawBgColor); }
-  server.send(200, "application/json", "{\"ok\":1}");
+  const bool cleared = on && currentView != VIEW_DRAW;
+  if (cleared) {
+    drawBgColor = animBgColor;
+    currentView = VIEW_DRAW;
+    termMode = false;
+    tft.fillScreen(drawBgColor);
+  }
+  // Closing the editor leaves the drawing visible until another view is chosen.
+  String state = "{\"ok\":1,\"cleared\":";
+  state += cleared ? "true" : "false";
+  state += ",\"bg\":\"";
+  state += rgb565ToHex(drawBgColor);
+  state += "\"}";
+  server.sendHeader("Cache-Control", "no-store");
+  server.send(200, "application/json", state);
 }
 
 void routeDrawClear() {
-  const String bg = server.hasArg("bg") ? server.arg("bg") : "#aa4818";
-  drawBgColor = hexToRgb565(bg);
+  drawBgColor = server.hasArg("bg") ? hexToRgb565(server.arg("bg")) : animBgColor;
   animBgColor = drawBgColor;  // keep in sync
   currentView = VIEW_DRAW; termMode = false;
   tft.fillScreen(drawBgColor);
@@ -1012,7 +1029,9 @@ void routeState() {
   j += ",\"term\":";   j += termMode    ? "true" : "false";
   j += ",\"bl\":";     j += backlightOn ? "true" : "false";
   j += ",\"speed\":";  j += animSpeed;
+  j += ",\"bg\":\""; j += rgb565ToHex(animBgColor); j += "\"";
   j += "}";
+  server.sendHeader("Cache-Control", "no-store");
   server.send(200, "application/json", j);
 }
 
@@ -1047,14 +1066,16 @@ void setup() {
   // ── Start WiFi ─────────────────────────────────────────────
   WiFi.mode(WIFI_AP);
   WiFi.softAP(AP_SSID, AP_PASS);
+  // Lower TX power improves Wi-Fi reliability on this C3 SuperMini board.
+  WiFi.setTxPower(WIFI_POWER_8_5dBm);
 
   // ── WiFi info screen (stays until first web request) ───────
   tft.fillScreen(C_DARKBG);
   tft.fillRect(0, 0, DISP_W, 4, C_ORANGE);
   tft.setTextColor(C_WHITE);  tft.setTextSize(2);
-  tft.setCursor(12, 16);  tft.print("WiFi: ClaWD-Mochi");
+  tft.setCursor(12, 16);  tft.print("WiFi: "); tft.print(AP_SSID);
   tft.setTextColor(C_MUTED);  tft.setTextSize(1);
-  tft.setCursor(12, 44);  tft.print("password: clawd1234");
+  tft.setCursor(12, 44);  tft.print("password: "); tft.print(AP_PASS);
   tft.setTextColor(C_WHITE);  tft.setTextSize(2);
   tft.setCursor(12, 68);  tft.print("Open browser:");
   tft.setTextColor(C_ORANGE); tft.setTextSize(2);
