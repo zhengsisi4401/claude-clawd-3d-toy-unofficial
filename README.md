@@ -2,9 +2,9 @@
   <img src="pics/clawd_mochi_banner.png" alt="Clawd Mochi" width="700">
 </p>
 
-# Clawd Mochi — ESP32-C3 Edition
+# Claude & Clawd 3D Toy — Unofficial
 
-A small desk companion with animated eyes and a phone-controlled drawing canvas. Built with an ESP32-C3 Super Mini, a 1.54-inch ST7789 display, and a 3D-printed shell.
+An unofficial fan project: a small desk companion with animated eyes and a phone-controlled drawing canvas. Built with an ESP32-C3 Super Mini, a 1.54-inch ST7789 display, and a 3D-printed shell. Not affiliated with or endorsed by Anthropic.
 
 This project is based on [Clawd Mochi by Yousuf Amanuel](https://github.com/yousifamanuel/clawd-mochi). It preserves the original animations and controller, with changes tested on one assembled ESP32-C3 Super Mini unit.
 
