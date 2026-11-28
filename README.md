@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="pics/clawd_mochi_banner.png" alt="Clawd Mochi" width="700">
+  <img src="assembled-toy.png" alt="An assembled orange desk companion with animated eyes alongside a second 3D-printed figure" width="420">
+  <br>
+  <em>The assembled desk companion and a second 3D-printed figure.</em>
 </p>
 
 # Claude & Clawd 3D Toy — Unofficial
@@ -33,7 +35,17 @@ Use an **ESP32-C3 Super Mini** and a **1.54-inch ST7789 240×240 SPI display**. 
 
 **VCC uses 3.3 V. GPIO 3 and the 3.3 V power pin are different pins.** Follow the GPIO numbers in this table, rather than matching the display's SDA/SCL labels to default I²C labels on a board diagram.
 
-The original [3D-printable models](models/) and [assembly instructions](README.upstream.md#assembly-tips) are retained. Images in this repository are upstream project images, not photographs of the test unit.
+The original [3D-printable models](models/) and [assembly instructions](README.upstream.md#assembly-tips) are retained.
+
+## Build photos
+
+The cover and display bring-up photos were supplied by this fork's maintainer. Other images under `pics/` are retained from the upstream project.
+
+<p align="center">
+  <img src="display-bring-up.png" alt="The wired TFT display showing the startup graphic during an early bring-up test before enclosure assembly" width="360">
+  <br>
+  <em>Early display bring-up before fitting the electronics into the printed enclosure.</em>
+</p>
 
 ## Install the firmware
 
@@ -81,6 +93,7 @@ See [troubleshooting](TROUBLESHOOTING.md) for hotspot and display checks.
 Original project and assets: **Yousuf Amanuel / [yousifamanuel](https://github.com/yousifamanuel)**. The original README is preserved as [README.upstream.md](README.upstream.md).
 
 - **Code:** MIT; the original copyright notice is preserved in [LICENSE](LICENSE).
-- **3D models and media:** CC BY-NC-SA 4.0, as stated by the upstream project. The MIT code license does not relicense those assets.
+- **Upstream 3D models and media:** CC BY-NC-SA 4.0, as stated by the upstream project. The MIT code license does not relicense those assets.
+- **Build photographs:** supplied by this fork's maintainer; they are distinct from the upstream media.
 
 This is an independent fan project and is not affiliated with or endorsed by Anthropic. Claude and Clawd are trademarks of Anthropic.
