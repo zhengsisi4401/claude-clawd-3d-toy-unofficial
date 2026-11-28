@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120">
+<title>ESP32-C3 Super Mini to ST7789 display wiring, back view, USB-C at top</title>
+<rect width="1400" height="1120" fill="#f8fafc"/>
+<rect x="28" y="28" width="1344" height="1064" rx="24" fill="white" stroke="#e2e8f0" stroke-width="2"/>
+<text x="700" y="88" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#0f172a">ESP32-C3 Super Mini / ST7789 Wiring</text>
+<text x="700" y="139" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#475569">BACK VIEW  |  USB-C AT THE TOP</text>
+<rect x="560" y="248" width="280" height="620" rx="18" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+<rect x="644" y="214" width="112" height="49" rx="7" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+<text x="700" y="190" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">USB-C</text>
+<text x="700" y="507" text-anchor="middle" dominant-baseline="central" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#0f172a">ESP32-C3</text>
+<text x="700" y="545" text-anchor="middle" dominant-baseline="central" font-family="Consolas, monospace" font-size="25" font-weight="700" fill="#0f172a">SUPER MINI</text>
+<text x="700" y="587" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#64748b">BACK VIEW</text>
+<circle cx="560" cy="300" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="589" y="300" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">5V</text>
+<text x="424" y="300" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<circle cx="560" cy="372" r="11" fill="white" stroke="#334155" stroke-width="3"/>
+<text x="589" y="372" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#334155">G</text>
+<text x="424" y="372" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display GND</text>
+<line x1="442" y1="372" x2="534" y2="372" stroke="#334155" stroke-width="4"/>
+<polygon points="546,372 531,364 531,380" fill="#334155"/>
+<circle cx="560" cy="444" r="11" fill="white" stroke="#dc2626" stroke-width="3"/>
+<text x="589" y="444" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#dc2626">3.3</text>
+<text x="424" y="444" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display VCC</text>
+<line x1="442" y1="444" x2="534" y2="444" stroke="#dc2626" stroke-width="4"/>
+<polygon points="546,444 531,436 531,452" fill="#dc2626"/>
+<circle cx="560" cy="516" r="11" fill="white" stroke="#0f766e" stroke-width="3"/>
+<text x="589" y="516" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#0f766e">4</text>
+<text x="424" y="516" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display CS</text>
+<line x1="442" y1="516" x2="534" y2="516" stroke="#0f766e" stroke-width="4"/>
+<polygon points="546,516 531,508 531,524" fill="#0f766e"/>
+<circle cx="560" cy="588" r="11" fill="white" stroke="#b45309" stroke-width="3"/>
+<text x="589" y="588" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#b45309">3</text>
+<text x="424" y="588" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display BL</text>
+<line x1="442" y1="588" x2="534" y2="588" stroke="#b45309" stroke-width="4"/>
+<polygon points="546,588 531,580 531,596" fill="#b45309"/>
+<circle cx="560" cy="660" r="11" fill="white" stroke="#7e22ce" stroke-width="3"/>
+<text x="589" y="660" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#7e22ce">2</text>
+<text x="424" y="660" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display RST / RES</text>
+<line x1="442" y1="660" x2="534" y2="660" stroke="#7e22ce" stroke-width="4"/>
+<polygon points="546,660 531,652 531,668" fill="#7e22ce"/>
+<circle cx="560" cy="732" r="11" fill="white" stroke="#1d4ed8" stroke-width="3"/>
+<text x="589" y="732" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#1d4ed8">1</text>
+<text x="424" y="732" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display DC</text>
+<line x1="442" y1="732" x2="534" y2="732" stroke="#1d4ed8" stroke-width="4"/>
+<polygon points="546,732 531,724 531,740" fill="#1d4ed8"/>
+<circle cx="560" cy="804" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="589" y="804" text-anchor="start" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">0</text>
+<text x="424" y="804" text-anchor="end" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<circle cx="840" cy="300" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="811" y="300" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">5</text>
+<text x="976" y="300" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<circle cx="840" cy="372" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="811" y="372" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">6</text>
+<text x="976" y="372" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<circle cx="840" cy="444" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="811" y="444" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">7</text>
+<text x="976" y="444" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<circle cx="840" cy="516" r="11" fill="white" stroke="#15803d" stroke-width="3"/>
+<text x="811" y="516" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#15803d">8</text>
+<line x1="866" y1="516" x2="958" y2="516" stroke="#15803d" stroke-width="4"/>
+<polygon points="854,516 869,508 869,524" fill="#15803d"/>
+<text x="976" y="516" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display SCL</text>
+<circle cx="840" cy="588" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="811" y="588" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">9</text>
+<text x="976" y="588" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<circle cx="840" cy="660" r="11" fill="white" stroke="#c2410c" stroke-width="3"/>
+<text x="811" y="660" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#c2410c">10</text>
+<line x1="866" y1="660" x2="958" y2="660" stroke="#c2410c" stroke-width="4"/>
+<polygon points="854,660 869,652 869,668" fill="#c2410c"/>
+<text x="976" y="660" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#0f172a">Display SDA</text>
+<circle cx="840" cy="732" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="811" y="732" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">20</text>
+<text x="976" y="732" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<circle cx="840" cy="804" r="11" fill="white" stroke="#94a3b8" stroke-width="3"/>
+<text x="811" y="804" text-anchor="end" dominant-baseline="central" font-family="Consolas, monospace" font-size="27" font-weight="700" fill="#64748b">21</text>
+<text x="976" y="804" text-anchor="start" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#94a3b8">Not connected</text>
+<text x="700" y="925" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#b91c1c">CONNECT VCC TO 3.3V — NOT 5V</text>
+<text x="700" y="969" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" fill="#334155">3.3 = power pin     |     3 = GPIO 3</text>
+<text x="700" y="1010" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">Display RST / RES → GPIO 2 (not the board&#x27;s RST button).</text>
+<text x="700" y="1049" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#475569">SPI: SDA → GPIO 10 (MOSI)   |   SCL → GPIO 8 (SCK)</text>
+</svg>

@@ -33,6 +33,16 @@ Use an **ESP32-C3 Super Mini** and a **1.54-inch ST7789 240×240 SPI display**. 
 | CS | GPIO 4 |
 | BL / BLK | GPIO 3 |
 
+### Pin-position diagram
+
+Look at the **back of the ESP32-C3 Super Mini**, with its printed board name facing you and the **USB-C connector at the top**. Pin numbers in the diagram identify GPIOs, not positions counted from an edge. Check the labels on your own board before connecting power.
+
+<p align="center">
+  <img src="wiring-en.png" alt="English wiring diagram: ESP32-C3 Super Mini back view with USB-C at the top; display GND to G, VCC to 3.3, CS to 4, BL to 3, RST to 2, DC to 1, SCL to 8, and SDA to 10" width="900">
+</p>
+
+[Full-resolution PNG](wiring-en.png) · [Scalable SVG](wiring-en.svg)
+
 **VCC uses 3.3 V. GPIO 3 and the 3.3 V power pin are different pins.** Follow the GPIO numbers in this table, rather than matching the display's SDA/SCL labels to default I²C labels on a board diagram.
 
 The original [3D-printable models](models/) and [assembly instructions](README.upstream.md#assembly-tips) are retained.
