@@ -10,6 +10,13 @@ An unofficial fan project: a small desk companion with animated eyes and a phone
 
 This project is based on [Clawd Mochi by Yousuf Amanuel](https://github.com/yousifamanuel/clawd-mochi). It preserves the original animations and controller, with changes tested on one assembled ESP32-C3 Super Mini unit.
 
+## Start here
+
+- **First build:** [Step-by-step beginner guide](GETTING_STARTED.md) — wiring checks, Arduino setup, upload, phone connection, and a first-run test.
+- **Build settings:** [Tested versions and Arduino CLI commands](BUILD.md).
+- **Everyday use:** [Canvas behavior](GETTING_STARTED.md#6-understand-canvas-controls) and [what survives a reset](GETTING_STARTED.md#7-what-survives-a-reset).
+- **Having trouble?** [Hotspot, screen, and Canvas troubleshooting](TROUBLESHOOTING.md).
+
 ## Improvements
 
 - **Wi-Fi startup:** applies an 8.5 dBm transmit-power limit every time the device starts. This improved hotspot visibility and connection on the tested board; behavior may differ between board revisions.
